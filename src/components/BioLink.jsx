@@ -18,22 +18,35 @@ export default function BioLink() {
             <BgVideo />
 
             {/* ICON BAR */}
+            {/* ICON BAR */}
             <Container
                 maxWidth="sm"
                 sx={{
                     display: "flex",
-                    justifyContent: "center",
                     gap: 2,
                     pt: 5,
+
+                    overflowX: "auto",
+                    whiteSpace: "nowrap",
+                    flexWrap: "nowrap",
+
+                    justifyContent: { xs: "center", sm: "center" },
+
+                    /* Hide scrollbar */
+                    scrollbarWidth: "none", // Firefox
+                    "&::-webkit-scrollbar": {
+                        display: "none", // Chrome/Safari
+                    },
+
+                    /* Smooth scrolling on mobile */
+                    WebkitOverflowScrolling: "touch",
                 }}>
                 {itemsList
                     .filter((item) => item.showInIcons)
                     .map((item) => (
-                        <ListIcon
-                            key={item.id}
-                            href={item.href}
-                            icon={item.icon}
-                        />
+                        <Box key={item.id} sx={{ flex: "0 0 auto" }}>
+                            <ListIcon href={item.href} icon={item.icon} />
+                        </Box>
                     ))}
             </Container>
 
